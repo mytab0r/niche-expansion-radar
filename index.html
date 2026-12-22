@@ -75,6 +75,15 @@ a.cta,a.ghost{display:none}tr{break-inside:avoid}.scroll{overflow:visible}}
 <div class="price"><b>$249<span style="font-size:14px;color:var(--mut)"> / мес</span></b><p>Подписка: все города и ниши + CSV по всей выдаче</p><a class="cta" href="https://t.me/CryptoBot?start=IVnFyRyaVhHf">Подписаться на всё</a></div>
 </div>
 <p class="note">Оплата — USDT через CryptoBot. В комментарии к платежу укажите город, нишу и email — отчёт придёт в течение 12 часов, подписка обновляется каждый понедельник. Нужен город или ниша, которых нет в списке? Напишите на <a href="mailto:factory@pxbt.app">factory@pxbt.app</a> — добавим в следующий срез.</p>
+<h2 id="api">API — JSON-фид новых точек</h2>
+<p class="note">Для CRM и автоматизации: тот же датасет отдаётся JSON-API. Ключ выдаётся бесплатно на email (фильтр по городу и нише на выбор), лимит — 100 запросов в сутки. Данные обновляются каждый понедельник вместе с отчётами.</p>
+<div class="scroll"><table>
+<tr><th>Эндпоинт</th><th>Описание</th></tr>
+<tr><td>POST /subscribe</td><td>{"email":"you@example.com","city":"moskva","rubric":"horeca"} → API-ключ с фильтрами подписки</td></tr>
+<tr><td>GET /new</td><td>параметры city, rubric, since (YYYY-MM-DD), limit, offset → название, адрес, телефон, координаты, ниша, first_seen</td></tr>
+<tr><td>GET /cities · /rubrics · /stats · /me</td><td>справочники, сводка по датасету, расход лимита</td></tr>
+</table></div>
+<p class="note">Базовый URL: <code>https://openings.pxbt.app</code> (или <code>https://new-openings-api.mytab0r.workers.dev</code>). Ключ — заголовок <code>X-API-Key</code> или параметр <code>?key=</code>. Пример: <code>curl -H "X-API-Key: ***" "https://openings.pxbt.app/new?city=moskva&amp;rubric=horeca&amp;limit=10"</code></p>
 <h2>Кому это нужно</h2>
 <p class="note">Поставщикам продуктов, упаковки и оборудования для общепита и розницы; франшизам, которые ищут, где открываются точки и кто их открывает; дистрибьюторам и сервисным подрядчикам; агентствам, продающим услуги локальному бизнесу.</p>
 <h2>Как считается</h2>
